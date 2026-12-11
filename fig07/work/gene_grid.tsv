@@ -829,89 +829,89 @@ VISA-11	tarP	WTA glycosylation	0
 VISA-12	tarP	WTA glycosylation	0
 VISA-13	tarP	WTA glycosylation	1
 VISA-14	tarP	WTA glycosylation	0
-BOR-01	ltaS	LTA	0
+BOR-01	ltaS	LTA	1
 BOR-02	ltaS	LTA	0
-BOR-03	ltaS	LTA	0
-BOR-04	ltaS	LTA	0
-BOR-05	ltaS	LTA	0
-BOR-06	ltaS	LTA	0
-BOR-07	ltaS	LTA	0
+BOR-03	ltaS	LTA	1
+BOR-04	ltaS	LTA	1
+BOR-05	ltaS	LTA	1
+BOR-06	ltaS	LTA	1
+BOR-07	ltaS	LTA	1
 BOR-08	ltaS	LTA	1
-BOR-09	ltaS	LTA	0
-BOR-10	ltaS	LTA	0
-BOR-11	ltaS	LTA	0
-BOR-12	ltaS	LTA	0
-BOR-13	ltaS	LTA	0
-BOR-14	ltaS	LTA	0
-BOR-15	ltaS	LTA	1
-BOR-16	ltaS	LTA	0
-BOR-17	ltaS	LTA	0
-BOR-18	ltaS	LTA	0
-BOR-19	ltaS	LTA	0
-BOR-20	ltaS	LTA	0
-BOR-21	ltaS	LTA	0
-BOR-22	ltaS	LTA	0
-BOR-23	ltaS	LTA	0
-BOR-24	ltaS	LTA	0
-BOR-25	ltaS	LTA	0
-BOR-26	ltaS	LTA	0
-BOR-27	ltaS	LTA	0
-BOR-28	ltaS	LTA	0
-BOR-29	ltaS	LTA	0
-BOR-30	ltaS	LTA	0
-BOR-31	ltaS	LTA	0
-BOR-32	ltaS	LTA	0
-BOR-33	ltaS	LTA	0
-BOR-34	ltaS	LTA	0
-DTD-01	ltaS	LTA	0
-DTD-02	ltaS	LTA	0
-DTD-03	ltaS	LTA	0
-DTD-04	ltaS	LTA	0
-DTD-05	ltaS	LTA	0
-DTD-06	ltaS	LTA	0
-DTD-07	ltaS	LTA	0
-DTD-08	ltaS	LTA	0
-DTD-09	ltaS	LTA	0
-DTD-10	ltaS	LTA	0
-DTD-11	ltaS	LTA	0
-DTD-12	ltaS	LTA	0
-DTD-13	ltaS	LTA	0
-DTD-14	ltaS	LTA	0
-DTD-15	ltaS	LTA	0
-DTD-16	ltaS	LTA	0
-DTD-17	ltaS	LTA	0
-DTD-18	ltaS	LTA	0
-DTD-19	ltaS	LTA	0
-DTD-20	ltaS	LTA	0
-DTD-21	ltaS	LTA	0
-DTD-22	ltaS	LTA	0
-DTD-23	ltaS	LTA	0
-DTD-24	ltaS	LTA	0
-DTD-25	ltaS	LTA	0
-DTD-26	ltaS	LTA	0
-DTD-27	ltaS	LTA	0
-DTD-28	ltaS	LTA	0
-DTD-29	ltaS	LTA	0
-DTD-30	ltaS	LTA	0
-OCPT02SA01	ltaS	LTA	0
-OCPT04SA01	ltaS	LTA	0
-PedCF	ltaS	LTA	0
-SA412	ltaS	LTA	0
-USA300	ltaS	LTA	0
-VISA-01	ltaS	LTA	0
-VISA-02	ltaS	LTA	0
-VISA-03	ltaS	LTA	0
-VISA-04	ltaS	LTA	0
-VISA-05	ltaS	LTA	0
-VISA-06	ltaS	LTA	0
-VISA-07	ltaS	LTA	0
-VISA-08	ltaS	LTA	0
-VISA-09	ltaS	LTA	0
-VISA-10	ltaS	LTA	0
-VISA-11	ltaS	LTA	0
-VISA-12	ltaS	LTA	0
-VISA-13	ltaS	LTA	0
-VISA-14	ltaS	LTA	0
+BOR-09	ltaS	LTA	1
+BOR-10	ltaS	LTA	1
+BOR-11	ltaS	LTA	1
+BOR-12	ltaS	LTA	1
+BOR-13	ltaS	LTA	1
+BOR-14	ltaS	LTA	1
+BOR-15	ltaS	LTA	0
+BOR-16	ltaS	LTA	1
+BOR-17	ltaS	LTA	1
+BOR-18	ltaS	LTA	1
+BOR-19	ltaS	LTA	1
+BOR-20	ltaS	LTA	1
+BOR-21	ltaS	LTA	1
+BOR-22	ltaS	LTA	1
+BOR-23	ltaS	LTA	1
+BOR-24	ltaS	LTA	1
+BOR-25	ltaS	LTA	1
+BOR-26	ltaS	LTA	1
+BOR-27	ltaS	LTA	1
+BOR-28	ltaS	LTA	1
+BOR-29	ltaS	LTA	1
+BOR-30	ltaS	LTA	1
+BOR-31	ltaS	LTA	1
+BOR-32	ltaS	LTA	1
+BOR-33	ltaS	LTA	1
+BOR-34	ltaS	LTA	1
+DTD-01	ltaS	LTA	1
+DTD-02	ltaS	LTA	1
+DTD-03	ltaS	LTA	1
+DTD-04	ltaS	LTA	1
+DTD-05	ltaS	LTA	1
+DTD-06	ltaS	LTA	1
+DTD-07	ltaS	LTA	1
+DTD-08	ltaS	LTA	1
+DTD-09	ltaS	LTA	1
+DTD-10	ltaS	LTA	1
+DTD-11	ltaS	LTA	1
+DTD-12	ltaS	LTA	1
+DTD-13	ltaS	LTA	1
+DTD-14	ltaS	LTA	1
+DTD-15	ltaS	LTA	1
+DTD-16	ltaS	LTA	1
+DTD-17	ltaS	LTA	1
+DTD-18	ltaS	LTA	1
+DTD-19	ltaS	LTA	1
+DTD-20	ltaS	LTA	1
+DTD-21	ltaS	LTA	1
+DTD-22	ltaS	LTA	1
+DTD-23	ltaS	LTA	1
+DTD-24	ltaS	LTA	1
+DTD-25	ltaS	LTA	1
+DTD-26	ltaS	LTA	1
+DTD-27	ltaS	LTA	1
+DTD-28	ltaS	LTA	1
+DTD-29	ltaS	LTA	1
+DTD-30	ltaS	LTA	1
+OCPT02SA01	ltaS	LTA	1
+OCPT04SA01	ltaS	LTA	1
+PedCF	ltaS	LTA	1
+SA412	ltaS	LTA	1
+USA300	ltaS	LTA	1
+VISA-01	ltaS	LTA	1
+VISA-02	ltaS	LTA	1
+VISA-03	ltaS	LTA	1
+VISA-04	ltaS	LTA	1
+VISA-05	ltaS	LTA	1
+VISA-06	ltaS	LTA	1
+VISA-07	ltaS	LTA	1
+VISA-08	ltaS	LTA	1
+VISA-09	ltaS	LTA	1
+VISA-10	ltaS	LTA	1
+VISA-11	ltaS	LTA	1
+VISA-12	ltaS	LTA	1
+VISA-13	ltaS	LTA	1
+VISA-14	ltaS	LTA	1
 BOR-01	ltaA	LTA	1
 BOR-02	ltaA	LTA	1
 BOR-03	ltaA	LTA	1
@@ -1992,16 +1992,16 @@ VISA-12	spa	Surface adhesins	1
 VISA-13	spa	Surface adhesins	1
 VISA-14	spa	Surface adhesins	1
 BOR-01	sasA	Surface adhesins	1
-BOR-02	sasA	Surface adhesins	1
+BOR-02	sasA	Surface adhesins	0
 BOR-03	sasA	Surface adhesins	1
-BOR-04	sasA	Surface adhesins	0
-BOR-05	sasA	Surface adhesins	0
-BOR-06	sasA	Surface adhesins	0
+BOR-04	sasA	Surface adhesins	1
+BOR-05	sasA	Surface adhesins	1
+BOR-06	sasA	Surface adhesins	1
 BOR-07	sasA	Surface adhesins	1
-BOR-08	sasA	Surface adhesins	1
+BOR-08	sasA	Surface adhesins	0
 BOR-09	sasA	Surface adhesins	1
 BOR-10	sasA	Surface adhesins	1
-BOR-11	sasA	Surface adhesins	0
+BOR-11	sasA	Surface adhesins	1
 BOR-12	sasA	Surface adhesins	1
 BOR-13	sasA	Surface adhesins	1
 BOR-14	sasA	Surface adhesins	1

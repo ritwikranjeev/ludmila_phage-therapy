@@ -153,7 +153,7 @@ sig_text <- function(p) {
 # extra headroom so it is not clipped.
 two_group_bar <- function(values, labels, y_lab, fig_width, fig_height,
                           fill_values = c("white", "gray20"), subtitle = NULL,
-                          p_value = NA_real_) {
+                          x_lab = NULL, p_value = NA_real_) {
   sum_df <- data.frame(
     group = factor(labels, levels = labels),
     mean  = vapply(values, mean, numeric(1)),
@@ -184,7 +184,7 @@ two_group_bar <- function(values, labels, y_lab, fig_width, fig_height,
                size = 1.9, alpha = 0.8, colour = "gray30") +
     scale_fill_manual(values = stats::setNames(fill_values, labels), guide = "none") +
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, headroom))) +
-    labs(x = NULL, y = y_lab, subtitle = if (FIG_SUBTITLE) subtitle else NULL) +
+    labs(x = x_lab, y = y_lab, subtitle = if (FIG_SUBTITLE) subtitle else NULL) +
     theme_ludmila(fig_width, fig_height) +
     theme(
       plot.subtitle = element_text(size = 9 * FIG_TEXT_SCALE, hjust = 0,

@@ -1,12 +1,12 @@
 track	type	day_start	day_end	label	group	y	color_group	precision
 Imaging	imaging	-777		NA	imaging	0.16	imaging	month
-Disease	culture	-747		NA	culture	0.18	culture	month
-Disease	culture	-716		NA	culture	0.18	culture	month
-Disease	symptom_band	-747	-716	Fevers and Sinus Pressure	symptom	0.4	symptom	month
+Disease	culture	-685		NA	culture	0.18	culture	month
+Disease	culture	-655		NA	culture	0.18	culture	month
+Disease	symptom_band	-685	-655	Fevers and Sinus Pressure	symptom	0.4	symptom	month
 Disease	culture	-563		NA	culture	0.18	culture	month
 Therapy	drug	-563	-532	Vancomycin	vancomycin	0.24	vancomycin	month
 Therapy	drug	-532		Doxycycline	doxycycline	0	doxycycline	month
-Disease	culture	-503		NA	culture	0.18	culture	month
+Disease	culture	-472		NA	culture	0.18	culture	month
 Therapy	drug	-503		Mupirocin	mupirocin	0.12	mupirocin	month
 Therapy	surgery	-411		Endoscopic Debriment	surgery	0.16	surgery	month
 Disease	culture	-411		NA	culture	0.18	culture	month

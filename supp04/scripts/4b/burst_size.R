@@ -54,7 +54,7 @@ dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 
 INFILE     <- env_or("S4_OSGC_FILE", "osgc_post-pre-raw.tsv")
 USA_FILE   <- env_or("S4_USA300_FILE", "osgc_usa300.tsv")
-GROUPS     <- env_csv("S4_GROUPS", c("OCPT04SA01", "OCPT04SA03"))
+GROUPS     <- env_csv("S4_GROUPS", c("OCPT04SA02", "OCPT04SA03"))
 LABELS     <- env_csv("S4_LABELS", c("Pre", "Post"))
 IC0         <- as.numeric(env_or("S4_IC0", "1e5"))
 DENOMINATOR <- env_or("S4_DENOMINATOR", "measured")
@@ -85,12 +85,15 @@ PRE_TIMES  <- env_num("S4_PRE_TIMES", c(10, 20, 30))
 # the sensitivity of the estimate is on record rather than buried.
 PLAT_TIMES <- env_num("S4_PLATEAU_TIMES", c(40))
 
-# Enlarged from 5.5 x 5 when FIG_TEXT_SCALE doubled the type: point sizes are
-# absolute, so on the old canvas the rotated y-axis title ran out of room and
-# was clipped. Both dimensions are scaled by the same factor, so the panel
-# proportions (aspect.ratio = fig_height / fig_width) are unchanged.
-fig_width  <- 8.25
-fig_height <- 7.5
+# Enlarged again (8.25 x 7.5 -> 12.1 x 11, the same 1.4667 factor on both) because
+# the longer unit-corrected y-axis title still ran off the canvas: point sizes
+# are absolute, so a rotated title needs device height, not a smaller font.
+# Both panels of this figure use identical dimensions so that their type
+# matches when they are placed side by side and rescaled during assembly.
+# Scaling both dimensions by one factor leaves the panel proportions
+# (aspect.ratio = fig_height / fig_width) unchanged.
+fig_width  <- 12.1
+fig_height <- 11
 
 d  <- read_timecourse(file.path(data_dir, INFILE), GROUPS, LABELS)
 tm <- d$time
@@ -220,14 +223,8 @@ message("Across plateau windows: ", LABELS[1L], " burst ",
 p <- two_group_bar(
   b, LABELS,
   y_lab = "Burst size (PFU per infected cell)",
+  x_lab = "Isolate",
   fig_width = fig_width, fig_height = fig_height,
-  subtitle = sprintf(
-    "Plateau method, %s min vs %s min; Welch p = %.3g; ratio %.2f. Denominator: %s.%s",
-    paste(PLAT_TIMES, collapse = "/"), paste(PRE_TIMES, collapse = "/"),
-    res$p, res$ratio,
-    if (DENOMINATOR == "measured") "measured pre-lysis plateau"
-    else sprintf("assumed IC0 = %s", format(IC0, scientific = TRUE)),
-    if (rising) " Curve still rising: lower bound." else ""),
   p_value = res$p
 )
 

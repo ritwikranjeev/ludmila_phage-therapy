@@ -13,9 +13,11 @@
 #   *_welch.tsv          the headline comparison
 #   *_window_sweep.tsv   the same comparison under every other defensible window
 #
-# Two constants were assumed rather than measured — host density for 4a and
-# infective centres for 4b. Both cancel out of the pre/post ratio and both scale
-# the absolute values, so they are printed in the log and recorded in the TSVs.
+# Host density for 4a is estimated from the one-step growth plateau measured in
+# 4b; infective centres for 4b are measured per replicate. The 4a density is
+# applied identically to both isolates, so it cancels out of the pre/post ratio
+# and only scales the absolute k. Both are printed in the log and recorded in
+# the TSVs.
 # To see the effect of a corrected value:
 #
 #   S4_HOST_DENSITY=5e7 ./run.sh 4a

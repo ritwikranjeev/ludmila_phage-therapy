@@ -72,20 +72,20 @@ work_dir    <- env_or("FIG_WORK", file.path(dirname(data_dir), "work"))
 dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 
 FIG_DPI      <- as.numeric(env_or("FIG_DPI", "600"))
-FIG_SUBTITLE <- env_or("FIG_SUBTITLE", "1") != "0"
+FIG_SUBTITLE <- env_or("FIG_SUBTITLE", "0") != "0"
 
 # ---- constants, verbatim from the original ---------------------------------
 
 PHYLO_X_MAX             <- 0.035
 TXT_COL                 <- "black"
-SIZE_TIPLAB             <- 3.8
-SIZE_AXIS_X             <- 11
-SIZE_AXIS_TITLE         <- 12
-SIZE_MAIN_TITLE         <- 14
-SIZE_PHENO_MARK         <- 3.2
-SIZE_GENE_GRID_HDR      <- 20
-GENE_GRID_LABEL_ANGLE   <- 90
-GENE_GRID_MARGIN_BOTTOM <- 36
+SIZE_TIPLAB             <- 2.4
+SIZE_AXIS_X             <- 6
+SIZE_AXIS_TITLE         <- 7
+SIZE_MAIN_TITLE         <- 8
+SIZE_PHENO_MARK         <- 1.8
+SIZE_GENE_GRID_HDR      <- 11
+GENE_GRID_LABEL_ANGLE   <- 0
+GENE_GRID_MARGIN_BOTTOM <- 6
 GENE_PRESENT_GREY       <- "#3a3a3a"
 GENE_ABSENT_GREY        <- "#d8d8d8"
 
@@ -94,8 +94,34 @@ GROUP_COLORS <- c(A = "#2F6F3E", B = "#8B1E24", C = "#8B1E24",
 GROUP_MARK_COL <- c(A = "#B8E8C8", B = "#F5C4C8", C = "#F5C4C8",
                     D = "#C8DCC8", E = "#EDD8C8")
 
-# the eight genes of the original grid, in the original left-to-right order
-GENE_ORDER <- strsplit(env_or("FIG_GENES", "tarL,tarM,tarS,sdrC,sraP,sasG,tagX,tagG"), ",")[[1]]
+# The five in-house host strains. They are not part of the FDA/CDC AR Bank
+# panel, so they cannot be ordered and no other laboratory can reproduce a
+# result that includes them. All five are also fully susceptible by
+# construction: four were chosen as experimental-evolution backgrounds, which
+# requires a strain the phage already infects, and OCPT04SA01 is the patient's
+# own pre-treatment isolate. Including them raises apparent susceptibility from
+# 48/78 (61.5%) to 53/83 (63.9%), so the panel result is reported on the 78
+# orderable strains and these five carry a dagger on the tree.
+#
+# They stay on the figure rather than being dropped: OCPT04SA01 is the
+# patient's strain and belongs in a case report, and these five are the
+# backgrounds used for the experimental evolution in Figure 5, so they are the
+# visual link between this figure and the rest of the paper.
+IN_HOUSE      <- c("USA300", "SA412", "OCPT02SA01", "OCPT04SA01", "PedCF")
+IN_HOUSE_MARK <- "\u2020"
+# The daggers are pinned to the RIGHT EDGE of the tree panel (x = Inf), not
+# placed at a fixed offset from the tip. An offset has to be hand-tuned to
+# clear the longest label, which cannot be computed without measuring rendered
+# text, and gets it wrong for OCPT04SA01 / OCPT02SA01. Pinning to the edge
+# aligns them exactly whatever the label widths are, and leaves one knob:
+# PHYLO_RIGHT_EXPAND sets how much empty space sits to the right of the names.
+# Too small and the daggers sit on top of the longest labels; too large and a
+# visible gap opens between the labels and the host-group column.
+PHYLO_RIGHT_EXPAND <- 0.22
+IN_HOUSE_MARK_HJUST <- 1.8
+
+# WTA glycosyltransferases, then the two genes mutated in the resistant lineages
+GENE_ORDER <- strsplit(env_or("FIG_GENES", "tarM,tarS,tarP,tarL,ltaS"), ",")[[1]]
 
 # sdrC and sdrD merged into one family during re-calling; gene_grid.py emits it
 # under the name sdrD. Display it under the original label with both names.
@@ -156,6 +182,13 @@ if (length(absent)) {
 # ---- tip order, shared by all three panels ---------------------------------
 
 meta_tip <- meta; names(meta_tip)[names(meta_tip) == "strain_id"] <- "label"
+absent_ih <- setdiff(IN_HOUSE, meta_tip$label)
+if (length(absent_ih)) {
+  stop("IN_HOUSE strains absent from the tip metadata: ",
+       paste(absent_ih, collapse = ", "),
+       "\nUpdate IN_HOUSE in this script if strain names have changed.")
+}
+meta_tip$tiplab  <- meta_tip$label
 p_ord <- ggtree(tree, ladderize = FALSE) %<+% meta_tip
 td <- p_ord$data
 tip_df <- td[as.logical(td$isTip), , drop = FALSE]
@@ -167,6 +200,12 @@ tip_df <- td[as.logical(td$isTip), , drop = FALSE]
 # decoding the rendered PNG: ascending scores 83/83 rows, decreasing scores 9/83.
 strain_levels <- tip_df$label[order(tip_df$y)]
 
+# y coordinates of the in-house tips, for the dagger column drawn in panel 1
+ih_tips <- tip_df[tip_df$label %in% IN_HOUSE, c("label", "y"), drop = FALSE]
+if (nrow(ih_tips) != length(IN_HOUSE)) {
+  stop("Expected ", length(IN_HOUSE), " in-house tips, found ", nrow(ih_tips))
+}
+
 meta_ord <- meta[match(strain_levels, meta$strain_id), , drop = FALSE]
 meta_ord$strain <- factor(meta_ord$strain_id, levels = strain_levels)
 
@@ -174,12 +213,15 @@ meta_ord$strain <- factor(meta_ord$strain_id, levels = strain_levels)
 
 p_tree <- ggtree(tree, ladderize = FALSE) %<+% meta_tip +
   geom_tree(linewidth = 0.35, color = "gray15") +
-  geom_tiplab(align = TRUE, size = SIZE_TIPLAB, offset = 0.0012,
-              family = bf, colour = TXT_COL) +
+  geom_tiplab(aes(label = tiplab), align = TRUE, size = SIZE_TIPLAB,
+              offset = 0.0028, family = bf, colour = TXT_COL) +
+  geom_text(data = ih_tips, aes(x = Inf, y = y), label = IN_HOUSE_MARK,
+            hjust = IN_HOUSE_MARK_HJUST, size = SIZE_TIPLAB, family = bf,
+            colour = TXT_COL, inherit.aes = FALSE) +
   scale_x_continuous(
     breaks = c(0, 0.007, 0.014, 0.021, 0.028, PHYLO_X_MAX),
     labels = function(x) sprintf("%.3f", x),
-    expand = expansion(mult = c(0.02, 0.14))
+    expand = expansion(mult = c(0.02, PHYLO_RIGHT_EXPAND))
   ) +
   labs(x = "Substitutions per site (branch length)", y = NULL) +
   theme_tree2() +
@@ -201,7 +243,7 @@ for (u in setdiff(unique(hg_chr), names(col_map))) {
   col_map[[u]] <- "#888888"; mark_map[[u]] <- "#E8E8E8"
 }
 pheno_df <- data.frame(
-  strain = meta_ord$strain, x = "Host group",
+  strain = meta_ord$strain, x = "Host\ngroup",
   fill = unname(col_map[hg_chr]), mark = hg_chr,
   markcol = unname(mark_map[hg_chr]), stringsAsFactors = FALSE
 )
@@ -217,8 +259,9 @@ p_pheno <- ggplot(pheno_df, aes(x = x, y = strain)) +
   theme_void() +
   theme(
     text = element_text(family = bf, colour = TXT_COL),
-    axis.text.x = element_text(angle = GENE_GRID_LABEL_ANGLE, hjust = 1, vjust = 0.5,
-                               size = SIZE_GENE_GRID_HDR, colour = TXT_COL, family = bf),
+    axis.text.x = element_text(angle = GENE_GRID_LABEL_ANGLE, hjust = 0.5, vjust = 1,
+                               size = SIZE_GENE_GRID_HDR, colour = TXT_COL, family = bf,
+                               margin = margin(t = 6)),
     plot.margin = margin(4, 2, GENE_GRID_MARGIN_BOTTOM, 2)
   )
 
@@ -242,7 +285,7 @@ gene_label <- function(fam) {
   if (disp %in% names(ALIAS_LABEL)) disp <- ALIAS_LABEL[[disp]]
   disp
 }
-lab_map <- vapply(wanted, gene_label, character(1))
+lab_map <- vapply(unname(wanted), gene_label, character(1))
 
 p_genes <- ggplot(glong, aes(x = gene, y = strain)) +
   geom_tile(aes(fill = fill), color = "white", linewidth = 0.12,
@@ -253,8 +296,9 @@ p_genes <- ggplot(glong, aes(x = gene, y = strain)) +
   theme_void() +
   theme(
     text = element_text(family = bf, colour = TXT_COL),
-    axis.text.x = element_text(angle = GENE_GRID_LABEL_ANGLE, hjust = 1, vjust = 0.5,
-                               size = SIZE_GENE_GRID_HDR, colour = TXT_COL, family = bf),
+    axis.text.x = element_text(angle = GENE_GRID_LABEL_ANGLE, hjust = 0.5, vjust = 1,
+                               size = SIZE_GENE_GRID_HDR, colour = TXT_COL, family = bf,
+                               margin = margin(t = 6)),
     plot.margin = margin(4, 4, GENE_GRID_MARGIN_BOTTOM, 2)
   )
 
@@ -276,8 +320,8 @@ combo <- p_tree + p_pheno + p_genes +
   )
 
 n <- length(strain_levels)
-fig_h <- max(8, 0.24 * n + 2)
-fig_w <- 18
+fig_h <- max(4, 0.12 * n + 1)
+fig_w <- 7.5
 
 base <- file.path(results_dir, "figure7_host_range")
 ggsave(paste0(base, ".png"), combo, width = fig_w, height = fig_h,

@@ -16,10 +16,10 @@ source(shared)
 
 plot_osgc_two <- function(df, outfile, title = NULL, export_legend = FALSE) {
   tc <- time_col_name(df)
-  pre_cols  <- grep_cols(df, "^OCPT04SA01")
+  pre_cols  <- grep_cols(df, "^OCPT04SA02")
   post_cols <- grep_cols(df, "^OCPT04SA03")
   if (!length(pre_cols) || !length(post_cols)) {
-    stop("Need OCPT04SA01_* and OCPT04SA03_* columns in ", deparse(substitute(df)))
+    stop("Need OCPT04SA02_* and OCPT04SA03_* columns in ", deparse(substitute(df)))
   }
   pre_s  <- summarize_replicates(df[, pre_cols, drop = FALSE])
   post_s <- summarize_replicates(df[, post_cols, drop = FALSE])

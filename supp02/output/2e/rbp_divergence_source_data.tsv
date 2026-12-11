@@ -1,0 +1,31 @@
+cds	label	protein_length_aa	ref_length_aa	reference	window_start	window_end	identity_pct
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	1	40	97.5
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	41	80	95
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	81	120	92.5
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	121	160	90
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	161	200	82.5
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	201	240	77.5
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	241	280	80
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	281	320	80
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	321	360	92.5
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	361	400	62.5
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	401	440	75
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	441	480	72.5
+LUD_15	tail protein (phiP68 homologue)	481	481	phiP68	481	481	100
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	1	40	100
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	41	80	95
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	81	120	90
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	121	160	95
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	161	200	82.5
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	201	240	85
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	241	278	47.4
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	279	318	70
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	319	358	62.5
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	359	398	50
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	399	438	62.5
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	439	478	57.5
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	479	514	44.4
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	515	554	37.5
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	555	594	50
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	595	634	65
+LUD_17	putative RBP (phiP68 gp17 homologue)	642	647	phiP68	635	642	75

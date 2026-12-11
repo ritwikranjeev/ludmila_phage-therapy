@@ -1,0 +1,177 @@
+cds	start	end	strand	length_aa	product	reference	ref_length_aa	identity_pct	aligned_aa
+LUD_01	211	327	+	38	hypothetical protein	phiP68	55	13.6	38
+LUD_01	211	327	+	38	hypothetical protein	phi44AHJD	55	13.6	38
+LUD_01	211	327	+	38	hypothetical protein	S24-1	72	13.9	38
+LUD_01	211	327	+	38	hypothetical protein	Pabna	53	19.6	38
+LUD_01	211	327	+	38	hypothetical protein	Portland	73	16.4	38
+LUD_01	211	327	+	38	hypothetical protein	GRCS	70	20.0	38
+LUD_01	211	327	+	38	hypothetical protein	SAP-2	70	17.1	38
+LUD_01	211	327	+	38	hypothetical protein	Andhra	69	14.5	38
+LUD_02	273	386	+	37	hypothetical protein	phiP68	65	55.4	37
+LUD_02	273	386	+	37	hypothetical protein	phi44AHJD	65	55.4	37
+LUD_02	273	386	+	37	hypothetical protein	S24-1	60	26.2	37
+LUD_02	273	386	+	37	hypothetical protein	Pabna	60	16.4	37
+LUD_02	273	386	+	37	hypothetical protein	Portland	60	11.7	37
+LUD_02	273	386	+	37	hypothetical protein	GRCS	65	53.8	37
+LUD_02	273	386	+	37	hypothetical protein	SAP-2	59	20.3	37
+LUD_02	273	386	+	37	hypothetical protein	Andhra	66	14.9	37
+LUD_03	373	681	+	102	hypothetical protein	phiP68	100	98.0	102
+LUD_03	373	681	+	102	hypothetical protein	phi44AHJD	100	97.1	102
+LUD_03	373	681	+	102	hypothetical protein	S24-1	107	92.5	102
+LUD_03	373	681	+	102	hypothetical protein	Pabna	100	97.1	102
+LUD_03	373	681	+	102	hypothetical protein	Portland	99	80.4	102
+LUD_03	373	681	+	102	hypothetical protein	GRCS	100	95.1	102
+LUD_03	373	681	+	102	hypothetical protein	SAP-2	100	95.1	102
+LUD_03	373	681	+	102	hypothetical protein	Andhra	79	49.0	102
+LUD_04	699	935	+	78	hypothetical protein	phiP68	78	85.9	78
+LUD_04	699	935	+	78	hypothetical protein	phi44AHJD	78	87.2	78
+LUD_04	699	935	+	78	hypothetical protein	S24-1	78	93.6	78
+LUD_04	699	935	+	78	hypothetical protein	Pabna	78	92.3	78
+LUD_04	699	935	+	78	hypothetical protein	Portland	78	79.5	78
+LUD_04	699	935	+	78	hypothetical protein	GRCS	78	80.8	78
+LUD_04	699	935	+	78	hypothetical protein	SAP-2	78	76.9	78
+LUD_04	699	935	+	78	hypothetical protein	Andhra	71	30.8	78
+LUD_05	959	1327	+	122	single strand DNA binding protein	phiP68	142	83.8	122
+LUD_05	959	1327	+	122	single strand DNA binding protein	phi44AHJD	142	83.1	122
+LUD_05	959	1327	+	122	single strand DNA binding protein	S24-1	120	97.5	122
+LUD_05	959	1327	+	122	single strand DNA binding protein	Pabna	122	100.0	122
+LUD_05	959	1327	+	122	single strand DNA binding protein	Portland	122	92.6	122
+LUD_05	959	1327	+	122	single strand DNA binding protein	GRCS	120	95.1	122
+LUD_05	959	1327	+	122	single strand DNA binding protein	SAP-2	122	95.1	122
+LUD_05	959	1327	+	122	single strand DNA binding protein	Andhra	169	35.8	122
+LUD_06	1376	1552	+	58	hypothetical protein	phiP68	58	94.8	58
+LUD_06	1376	1552	+	58	hypothetical protein	phi44AHJD	58	94.8	58
+LUD_06	1376	1552	+	58	hypothetical protein	S24-1	58	87.9	58
+LUD_06	1376	1552	+	58	hypothetical protein	Pabna	59	42.4	58
+LUD_06	1376	1552	+	58	hypothetical protein	Portland	73	21.8	58
+LUD_06	1376	1552	+	58	hypothetical protein	GRCS	58	87.9	58
+LUD_06	1376	1552	+	58	hypothetical protein	SAP-2	59	42.4	58
+LUD_06	1376	1552	+	58	hypothetical protein	Andhra	71	16.0	58
+LUD_07	1556	1726	+	56	hypothetical protein	phiP68	55	87.5	56
+LUD_07	1556	1726	+	56	hypothetical protein	phi44AHJD	55	87.5	56
+LUD_07	1556	1726	+	56	hypothetical protein	S24-1	56	94.6	56
+LUD_07	1556	1726	+	56	hypothetical protein	Pabna	56	94.6	56
+LUD_07	1556	1726	+	56	hypothetical protein	Portland	55	85.7	56
+LUD_07	1556	1726	+	56	hypothetical protein	GRCS	55	83.9	56
+LUD_07	1556	1726	+	56	hypothetical protein	SAP-2	55	83.9	56
+LUD_07	1556	1726	+	56	hypothetical protein	Andhra	68	22.8	56
+LUD_08	1729	2211	+	160	hypothetical protein	phiP68	153	86.9	160
+LUD_08	1729	2211	+	160	hypothetical protein	phi44AHJD	153	86.9	160
+LUD_08	1729	2211	+	160	hypothetical protein	S24-1	160	98.8	160
+LUD_08	1729	2211	+	160	hypothetical protein	Pabna	160	99.4	160
+LUD_08	1729	2211	+	160	hypothetical protein	Portland	153	86.2	160
+LUD_08	1729	2211	+	160	hypothetical protein	GRCS	152	71.9	160
+LUD_08	1729	2211	+	160	hypothetical protein	SAP-2	152	72.5	160
+LUD_08	1729	2211	+	160	hypothetical protein	Andhra	167	26.2	160
+LUD_09	2259	3506	+	415	terminase	phiP68	415	96.4	415
+LUD_09	2259	3506	+	415	terminase	phi44AHJD	415	96.4	415
+LUD_09	2259	3506	+	415	terminase	S24-1	415	97.6	415
+LUD_09	2259	3506	+	415	terminase	Pabna	415	98.3	415
+LUD_09	2259	3506	+	415	terminase	Portland	415	99.0	415
+LUD_09	2259	3506	+	415	terminase	GRCS	415	91.3	415
+LUD_09	2259	3506	+	415	terminase	SAP-2	415	98.1	415
+LUD_09	2259	3506	+	415	terminase	Andhra	419	62.9	415
+LUD_10	3522	5807	+	761	DNA polymerase	phiP68	761	95.5	761
+LUD_10	3522	5807	+	761	DNA polymerase	phi44AHJD	761	95.5	761
+LUD_10	3522	5807	+	761	DNA polymerase	S24-1	761	95.8	761
+LUD_10	3522	5807	+	761	DNA polymerase	Pabna	761	96.5	761
+LUD_10	3522	5807	+	761	DNA polymerase	Portland	761	95.7	761
+LUD_10	3522	5807	+	761	DNA polymerase	GRCS	761	94.2	761
+LUD_10	3522	5807	+	761	DNA polymerase	SAP-2	761	94.6	761
+LUD_10	3522	5807	+	761	DNA polymerase	Andhra	763	65.8	761
+LUD_11	5788	5898	-	36	hypothetical protein	phiP68	60	15.0	36
+LUD_11	5788	5898	-	36	hypothetical protein	phi44AHJD	60	15.0	36
+LUD_11	5788	5898	-	36	hypothetical protein	S24-1	69	12.9	36
+LUD_11	5788	5898	-	36	hypothetical protein	Pabna	59	15.3	36
+LUD_11	5788	5898	-	36	hypothetical protein	Portland	55	9.1	36
+LUD_11	5788	5898	-	36	hypothetical protein	GRCS	64	12.7	36
+LUD_11	5788	5898	-	36	hypothetical protein	SAP-2	61	15.6	36
+LUD_11	5788	5898	-	36	hypothetical protein	Andhra	66	10.6	36
+LUD_12	5921	7360	-	479	hypothetical protein	phiP68	487	96.3	479
+LUD_12	5921	7360	-	479	hypothetical protein	phi44AHJD	487	96.3	479
+LUD_12	5921	7360	-	479	hypothetical protein	S24-1	479	98.1	479
+LUD_12	5921	7360	-	479	hypothetical protein	Pabna	479	99.4	479
+LUD_12	5921	7360	-	479	hypothetical protein	Portland	487	92.8	479
+LUD_12	5921	7360	-	479	hypothetical protein	GRCS	487	96.7	479
+LUD_12	5921	7360	-	479	hypothetical protein	SAP-2	478	96.2	479
+LUD_12	5921	7360	-	479	hypothetical protein	Andhra	473	69.2	479
+LUD_13	7335	7757	-	140	holin	phiP68	140	92.1	140
+LUD_13	7335	7757	-	140	holin	phi44AHJD	140	92.1	140
+LUD_13	7335	7757	-	140	holin	S24-1	140	99.3	140
+LUD_13	7335	7757	-	140	holin	Pabna	140	99.3	140
+LUD_13	7335	7757	-	140	holin	Portland	140	99.3	140
+LUD_13	7335	7757	-	140	holin	GRCS	140	100.0	140
+LUD_13	7335	7757	-	140	holin	SAP-2	140	92.1	140
+LUD_13	7335	7757	-	140	holin	Andhra	136	62.2	140
+LUD_14	7759	9522	-	587	tail protein	phiP68	587	98.6	587
+LUD_14	7759	9522	-	587	tail protein	phi44AHJD	587	98.5	587
+LUD_14	7759	9522	-	587	tail protein	S24-1	591	98.6	587
+LUD_14	7759	9522	-	587	tail protein	Pabna	591	99.0	587
+LUD_14	7759	9522	-	587	tail protein	Portland	591	98.6	587
+LUD_14	7759	9522	-	587	tail protein	GRCS	591	97.5	587
+LUD_14	7759	9522	-	587	tail protein	SAP-2	591	98.1	587
+LUD_14	7759	9522	-	587	tail protein	Andhra	588	68.3	587
+LUD_15	9579	11024	-	481	tail protein	phiP68	481	83.2	481
+LUD_15	9579	11024	-	481	tail protein	phi44AHJD	587	17.2	481
+LUD_15	9579	11024	-	481	tail protein	S24-1	481	93.8	481
+LUD_15	9579	11024	-	481	tail protein	Pabna	311	54.5	481
+LUD_15	9579	11024	-	481	tail protein	Portland	481	89.8	481
+LUD_15	9579	11024	-	481	tail protein	GRCS	309	32.1	481
+LUD_15	9579	11024	-	481	tail protein	SAP-2	327	17.7	481
+LUD_15	9579	11024	-	481	tail protein	Andhra	285	17.9	481
+LUD_16	11087	11845	-	252	endolysin	phiP68	250	88.9	252
+LUD_16	11087	11845	-	252	endolysin	phi44AHJD	250	88.9	252
+LUD_16	11087	11845	-	252	endolysin	S24-1	250	88.5	252
+LUD_16	11087	11845	-	252	endolysin	Pabna	249	94.8	252
+LUD_16	11087	11845	-	252	endolysin	Portland	253	90.9	252
+LUD_16	11087	11845	-	252	endolysin	GRCS	250	89.3	252
+LUD_16	11087	11845	-	252	endolysin	SAP-2	249	91.3	252
+LUD_16	11087	11845	-	252	endolysin	Andhra	299	17.0	252
+LUD_17	11857	13785	-	642	minor tail protein	phiP68	647	68.1	642
+LUD_17	11857	13785	-	642	minor tail protein	phi44AHJD	647	68.1	642
+LUD_17	11857	13785	-	642	minor tail protein	S24-1	642	98.6	642
+LUD_17	11857	13785	-	642	minor tail protein	Pabna	645	67.7	642
+LUD_17	11857	13785	-	642	minor tail protein	Portland	645	66.5	642
+LUD_17	11857	13785	-	642	minor tail protein	GRCS	647	67.7	642
+LUD_17	11857	13785	-	642	minor tail protein	SAP-2	647	68.5	642
+LUD_17	11857	13785	-	642	minor tail protein	Andhra	609	18.4	642
+LUD_18	13798	14553	-	251	adaptor Ad4	phiP68	251	94.8	251
+LUD_18	13798	14553	-	251	adaptor Ad4	phi44AHJD	251	94.8	251
+LUD_18	13798	14553	-	251	adaptor Ad4	S24-1	258	95.0	251
+LUD_18	13798	14553	-	251	adaptor Ad4	Pabna	258	96.9	251
+LUD_18	13798	14553	-	251	adaptor Ad4	Portland	258	94.2	251
+LUD_18	13798	14553	-	251	adaptor Ad4	GRCS	251	94.4	251
+LUD_18	13798	14553	-	251	adaptor Ad4	SAP-2	259	90.7	251
+LUD_18	13798	14553	-	251	adaptor Ad4	Andhra	239	32.6	251
+LUD_19	14546	15529	-	327	upper collar connector	phiP68	327	92.7	327
+LUD_19	14546	15529	-	327	upper collar connector	phi44AHJD	327	92.7	327
+LUD_19	14546	15529	-	327	upper collar connector	S24-1	327	98.8	327
+LUD_19	14546	15529	-	327	upper collar connector	Pabna	327	99.7	327
+LUD_19	14546	15529	-	327	upper collar connector	Portland	327	96.6	327
+LUD_19	14546	15529	-	327	upper collar connector	GRCS	327	93.6	327
+LUD_19	14546	15529	-	327	upper collar connector	SAP-2	327	93.0	327
+LUD_19	14546	15529	-	327	upper collar connector	Andhra	335	59.8	327
+LUD_20	15544	16755	-	403	major head protein	phiP68	408	91.2	403
+LUD_20	15544	16755	-	403	major head protein	phi44AHJD	408	91.2	403
+LUD_20	15544	16755	-	403	major head protein	S24-1	403	99.3	403
+LUD_20	15544	16755	-	403	major head protein	Pabna	403	98.8	403
+LUD_20	15544	16755	-	403	major head protein	Portland	405	91.6	403
+LUD_20	15544	16755	-	403	major head protein	GRCS	409	90.7	403
+LUD_20	15544	16755	-	403	major head protein	SAP-2	408	91.9	403
+LUD_20	15544	16755	-	403	major head protein	Andhra	405	75.9	403
+LUD_21	16762	16944	-	60	hypothetical protein	phiP68	60	100.0	60
+LUD_21	16762	16944	-	60	hypothetical protein	phi44AHJD	60	100.0	60
+LUD_21	16762	16944	-	60	hypothetical protein	S24-1	60	100.0	60
+LUD_21	16762	16944	-	60	hypothetical protein	Pabna	60	100.0	60
+LUD_21	16762	16944	-	60	hypothetical protein	Portland	60	100.0	60
+LUD_21	16762	16944	-	60	hypothetical protein	GRCS	60	95.0	60
+LUD_21	16762	16944	-	60	hypothetical protein	SAP-2	60	93.3	60
+LUD_21	16762	16944	-	60	hypothetical protein	Andhra	63	60.3	60
+LUD_22	16958	17341	-	127	hypothetical protein	phiP68	133	84.2	127
+LUD_22	16958	17341	-	127	hypothetical protein	phi44AHJD	133	84.2	127
+LUD_22	16958	17341	-	127	hypothetical protein	S24-1	119	83.5	127
+LUD_22	16958	17341	-	127	hypothetical protein	Pabna	115	82.7	127
+LUD_22	16958	17341	-	127	hypothetical protein	Portland	127	89.0	127
+LUD_22	16958	17341	-	127	hypothetical protein	GRCS	111	74.0	127
+LUD_22	16958	17341	-	127	hypothetical protein	SAP-2	112	71.7	127
+LUD_22	16958	17341	-	127	hypothetical protein	Andhra	107	30.2	127

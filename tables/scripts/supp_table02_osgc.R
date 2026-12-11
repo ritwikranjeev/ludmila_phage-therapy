@@ -30,7 +30,7 @@ source(shared)
 dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 
 INFILE <- env_or("T2_FILE", "osgc_post-pre-raw.tsv")
-PRE    <- env_or("T2_PRE",  "^OCPT04SA01")
+PRE    <- env_or("T2_PRE",  "^OCPT04SA02")
 POST   <- env_or("T2_POST", "^OCPT04SA03")
 
 df <- utils::read.delim(file.path(data_dir, INFILE), check.names = FALSE,

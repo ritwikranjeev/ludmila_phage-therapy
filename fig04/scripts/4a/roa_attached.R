@@ -20,7 +20,7 @@ source(shared)
 
 plot_roa_two_attached <- function(df, outfile, title = NULL) {
   tc <- time_col_name(df)
-  pre_cols  <- grep_cols(df, "^OCPT04SA01")
+  pre_cols  <- grep_cols(df, "^OCPT04SA02")
   post_cols <- grep_cols(df, "^OCPT04SA03")
   pre_s  <- summarize_replicates(df[, pre_cols, drop = FALSE])
   post_s <- summarize_replicates(df[, post_cols, drop = FALSE])

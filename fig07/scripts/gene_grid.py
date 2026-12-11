@@ -69,7 +69,7 @@ PANEL = {
     "Capsule": ["capA", "capB", "capC", "capD", "capE", "capF", "capG", "capH",
                 "capI", "capJ", "capK", "capL", "capM", "capN", "capO"],
 }
-IMPLAUSIBLE = {"ltaS": "essential in S. aureus; 2/83 in both call sets, cause unresolved"}
+IMPLAUSIBLE = {}
 
 
 def base_name(n):
@@ -110,7 +110,7 @@ def main():
             if not hits:
                 unmapped.append(g)
                 continue
-            fam = hits[0]
+            fam = max(hits, key=lambda h: calls[h].sum())
             v = calls[fam]
             if v.sum() in (0, len(strains)):
                 invariant.append(g)

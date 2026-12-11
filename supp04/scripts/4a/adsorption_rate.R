@@ -15,12 +15,15 @@
 # slopes. It also writes the full two-point sweep so the instability is on
 # record rather than hidden behind one chosen pair.
 #
-# TWO CONSTANTS THE DATA DOES NOT CONTAIN.
+# TWO CONSTANTS NOT MEASURED DIRECTLY IN THIS ASSAY.
 #
 #   Host density N. The fitted slope is k*N, the observed rate constant, in
-#   units of 1/min. Converting it to k in mL/min requires N, which was assumed
-#   rather than measured. The pre/post RATIO does not involve N at all: it
-#   cancels. So the comparison stands on its own; the absolute k does not.
+#   units of 1/min. Converting it to k in mL/CFU/min requires N, which was not
+#   enumerated; it is estimated from the pre-lysis plateau of the one-step
+#   growth curves at MOI 0.001 (panel 4b) and applied identically to both
+#   isolates. Because the same N is used for both, the pre/post RATIO does not
+#   involve N at all: it cancels. The comparison stands on its own; the
+#   absolute k is only as good as that estimate.
 #
 #   The titre at t = 0. Sampling starts at 2 min, so phage adsorbed before the
 #   first sample is invisible and every absolute rate here is a lower bound.
@@ -29,7 +32,7 @@
 #   S4_ROA_FILE     input file name inside FIG_DATA
 #   S4_GROUPS       comma-separated column prefixes identifying the two groups
 #   S4_LABELS       display labels for those groups
-#   S4_HOST_DENSITY assumed host density in CFU/mL
+#   S4_HOST_DENSITY host density in CFU/mL, applied to both groups
 #   S4_WINDOW       "start,end" in minutes for the adsorption phase
 
 need <- function(v) {
@@ -45,23 +48,27 @@ source(shared)
 dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 
 INFILE  <- env_or("S4_ROA_FILE", "roa_pre_post.tsv")
-GROUPS  <- env_csv("S4_GROUPS", c("OCPT04SA01", "OCPT04SA03"))
+GROUPS  <- env_csv("S4_GROUPS", c("OCPT04SA02", "OCPT04SA03"))
 LABELS  <- env_csv("S4_LABELS", c("Pre", "Post"))
-HOST_N  <- as.numeric(env_or("S4_HOST_DENSITY", "1e8"))
+HOST_N  <- as.numeric(env_or("S4_HOST_DENSITY", "6.4e8"))
 WINDOW  <- env_num("S4_WINDOW", c(2, 6))
 
-# Enlarged from 5.5 x 5 when FIG_TEXT_SCALE doubled the type: point sizes are
-# absolute, so on the old canvas the rotated y-axis title ran out of room and
-# was clipped. Both dimensions are scaled by the same factor, so the panel
-# proportions (aspect.ratio = fig_height / fig_width) are unchanged.
-fig_width  <- 8.25
-fig_height <- 7.5
+# Enlarged again (8.25 x 7.5 -> 12.1 x 11, the same 1.4667 factor on both) because
+# the longer unit-corrected y-axis title still ran off the canvas: point sizes
+# are absolute, so a rotated title needs device height, not a smaller font.
+# Both panels of this figure use identical dimensions so that their type
+# matches when they are placed side by side and rescaled during assembly.
+# Scaling both dimensions by one factor leaves the panel proportions
+# (aspect.ratio = fig_height / fig_width) unchanged.
+fig_width  <- 12.1
+fig_height <- 11
 
 d <- read_timecourse(file.path(data_dir, INFILE), GROUPS, LABELS)
 tm <- d$time
 
-message("Host density assumed: ", format(HOST_N, scientific = TRUE),
-        " CFU/mL — CONFIRM AT BENCH. The pre/post ratio does not depend on it.")
+message("Host density estimated from the one-step growth plateau: ",
+        format(HOST_N, scientific = TRUE),
+        " CFU/mL. The same value is used for both isolates, so the pre/post ratio does not depend on it.")
 message("First sample at ", min(tm), " min; phage adsorbed before then is not observed.")
 
 # ---- is the chosen window still in the adsorption phase? -------------------
@@ -92,7 +99,7 @@ fit_slopes <- function(m, t0, t1) {
 
 fits  <- lapply(d$groups, fit_slopes, t0 = WINDOW[1L], t1 = WINDOW[2L])
 k_obs <- lapply(fits, `[[`, "k_obs")          # 1/min, independent of host density
-k_ml  <- lapply(k_obs, function(v) v / HOST_N) # mL/min, only as good as HOST_N
+k_ml  <- lapply(k_obs, function(v) v / HOST_N) # mL/CFU/min, only as good as HOST_N
 
 message("Window ", WINDOW[1L], "-", WINDOW[2L], " min; mean R^2 of the log-linear fit: ",
         paste(sprintf("%s %.3f", LABELS, vapply(fits, function(f) mean(f$r2), numeric(1))),
@@ -111,7 +118,7 @@ message(sprintf("k_obs %s = %.4f +/- %.4f /min;  %s = %.4f +/- %.4f /min",
                 LABELS[1L], res$mean1, res$sd1, LABELS[2L], res$mean2, res$sd2))
 message(sprintf("ratio %s/%s = %.2f, Welch p = %.4g", LABELS[1L], LABELS[2L],
                 res$ratio, res$p))
-message(sprintf("as k: %.3g and %.3g mL/min at N = %s",
+message(sprintf("as k: %.3g and %.3g mL/CFU/min at N = %s",
                 res$k_mL_per_min_1, res$k_mL_per_min_2, format(HOST_N, scientific = TRUE)))
 
 # ---- sensitivity: every window, both methods -------------------------------
@@ -151,11 +158,9 @@ message("Two-point estimates across all ", nrow(tp), " time pairs: ratio ",
 
 p <- two_group_bar(
   k_ml, LABELS,
-  y_lab = "Adsorption rate constant k (mL/min)",
+  y_lab = "Adsorption constant (mL·CFU⁻¹·min⁻¹)",
+  x_lab = "Isolate",
   fig_width = fig_width, fig_height = fig_height,
-  subtitle = sprintf(
-    "Log-linear fit %g-%g min; Welch on k_obs, p = %.3g; ratio %.2f. k shown at assumed N = %s CFU/mL.",
-    WINDOW[1L], WINDOW[2L], res$p, res$ratio, format(HOST_N, scientific = TRUE)),
   p_value = res$p
 )
 

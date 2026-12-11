@@ -105,12 +105,12 @@ labs_long_values <- labs_long_raw
 
 # Facet / y-axis labels: analyte spelled out; second line = SI-style unit abbreviations
 lab_facet_map <- c(
-  "Monocyte Count"   = "Monocyte count\n(cells/\u00b5L)",
-  "Neutrophil Count" = "Neutrophil count\n(\u00d7 10\u2079/L)",
-  "WBC"              = "White blood cell count\n(\u00d7 10\u2079/L)",
-  "Creatinine"       = "Serum creatinine\n(mg/dL)",
-  "BUN"              = "Blood urea nitrogen\n(mg/dL)",
-  "Platelet ct"      = "Platelet count\n(\u00d7 10\u00b3/\u00b5L)",
+  "Monocyte Count"   = "Monocytes\n(cells/\u00b5L)",
+  "Neutrophil Count" = "Neutrophils\n(\u00d7 10\u2079/L)",
+  "WBC"              = "WBC\n(\u00d7 10\u2079/L)",
+  "Creatinine"       = "Creatinine\n(mg/dL)",
+  "BUN"              = "BUN\n(mg/dL)",
+  "Platelet ct"      = "Platelets\n(\u00d7 10\u00b3/\u00b5L)",
   "Hemoglobin ct"    = "Hemoglobin\n(g/dL)"
 )
 
@@ -196,7 +196,8 @@ ticks_every_7 <- function(from, to) {
   seq(7 * ceiling(from / 7), 7 * floor(to / 7), by = 7)
 }
 
-x_breaks_all <- unique(c(ticks_every_7(0, xmax_plot - 1), xmax_plot))
+.x_ticks <- ticks_every_7(0, xmax_plot - 1)
+x_breaks_all <- if (xmax_plot - max(.x_ticks) >= 4) unique(c(.x_ticks, xmax_plot)) else .x_ticks
 x_limits <- c(xmin, xmax_plot)
 
 # Treatment bars: half-height, equal gap between rows and same inset above/below pair
@@ -224,17 +225,20 @@ font_serif <- "Times New Roman"
 # Panels are assembled several to a page in Canva and shrunk again, so default
 # type reads far too small in the finished layout. Every size below is a
 # multiple of FIG_TEXT_SCALE; figure dimensions are unaffected.
-FIG_TEXT_SCALE <- as.numeric(Sys.getenv("FIG_TEXT_SCALE", unset = "2"))
+FIG_TEXT_SCALE <- as.numeric(Sys.getenv("FIG_TEXT_SCALE", unset = "1"))
 .s <- FIG_TEXT_SCALE
 
-# theme_classic rather than theme_bw: axes only, no gridlines, no panel box.
+# theme_classic rather than theme_bw: no gridlines. Each panel carries a full
+# box via panel.border; axis.line is off so the left and bottom edges are not
+# stroked twice, which would make them heavier than the top and right.
 theme_clinical <- theme_classic(base_size = 11 * .s, base_family = font_serif) +
   theme(
     text = element_text(family = font_serif),
-    axis.line = element_line(colour = "black", linewidth = 0.6),
+    axis.line = element_blank(),
+    panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.6),
     axis.ticks = element_line(colour = "black"),
-    axis.title = element_text(size = 11 * .s, color = "black", family = font_serif),
-    axis.text = element_text(size = 10 * .s, color = "black", family = font_serif),
+    axis.title = element_text(size = 12 * .s, color = "black", family = font_serif),
+    axis.text = element_text(size = 12 * .s, color = "black", family = font_serif),
     strip.background = element_blank(),
     strip.text = element_text(face = "bold", family = font_serif),
     legend.title = element_text(size = 10 * .s, family = font_serif),
@@ -365,7 +369,7 @@ p_labs <- ggplot(labs_long_plot, aes(x = day, y = value, group = lab)) +
     # Sideways strip text; two lines + lineheight limits within-line crowding
     strip.text.y.left = element_text(
       face = "bold",
-      size = 10.75 * .s,
+      size = 10 * .s,
       angle = 90,
       hjust = 0.5,
       vjust = 0.5,
@@ -373,7 +377,7 @@ p_labs <- ggplot(labs_long_plot, aes(x = day, y = value, group = lab)) +
       family = font_serif,
       margin = margin(0, 11, 0, 11)
     ),
-    panel.spacing.y = unit(18, "pt"),
+    panel.spacing.y = unit(10, "pt"),
     plot.margin = margin(8, 10, 8, 6),
     axis.text.y = element_text(family = font_serif, margin = margin(0, 5, 0, 0))
   )
@@ -409,8 +413,8 @@ final_plot <- final_plot +
 # so it selected a device that silently wrote nothing. The "pdf" arm of that
 # choice is gone too: base pdf() rejects 'Times New Roman'.
 # -----------------------------------------------------------------------------
-fig_w <- 12.75
-fig_h <- 13.5
+fig_w <- 7.5
+fig_h <- 9
 
 ggsave(
   filename = file.path(results_dir, "treatment_timeline_figure.png"),

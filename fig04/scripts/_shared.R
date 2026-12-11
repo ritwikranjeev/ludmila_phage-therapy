@@ -123,7 +123,7 @@ long_two_groups <- function(df, time_nm, cols_a, cols_b, lab_a, lab_b) {
 # summary that respects the design is the slope comparison in Supplementary
 # Figure 4a. BH across timepoints is reported here as a floor, not as a fix.
 welch_by_timepoint <- function(df, time_nm = time_col_name(df),
-                               pre_pattern = "^OCPT04SA01",
+                               pre_pattern = "^OCPT04SA02",
                                post_pattern = "^OCPT04SA03") {
   pre_cols  <- grep_cols(df, pre_pattern)
   post_cols <- grep_cols(df, post_pattern)

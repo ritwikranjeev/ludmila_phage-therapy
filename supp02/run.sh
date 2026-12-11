@@ -5,6 +5,7 @@
 #   2b  pH stability                 scripts/2b/ph_stability.R
 #   2c  thermal stability            scripts/2c/thermal_stability.R
 #   2d  VIRIDIC similarity heatmap   scripts/2d/viridic_heatmap.R
+#   2e  fibre protein divergence     scripts/2e/rbp_divergence.R
 #
 # Panels 2b and 2c share scripts/_shared.R. Panels 2a and 2d are standalone and
 # carry heavier dependencies: 2a needs ape and ggtree (Bioconductor), 2d needs
@@ -17,6 +18,12 @@
 # the supplement is a layout choice rather than an analysis:
 #
 #   S2_LAYOUTS=rectangular ./run.sh 2a
+#
+# 2e reads two committed tables in data/2e/, derived from the same VIRIDIC input
+# set as 2d plus the OCPT-Ludmila Pharokka annotation. Regenerate them only if
+# those inputs change (needs Biopython):
+#
+#   python3 scripts/2e/rbp_orthology.py
 set -uo pipefail
 cd "$(dirname "$0")"
 mkdir -p logs
@@ -39,5 +46,6 @@ run_panel 2a proteomic_tree.R
 run_panel 2b ph_stability.R
 run_panel 2c thermal_stability.R
 run_panel 2d viridic_heatmap.R
+run_panel 2e rbp_divergence.R
 echo
 echo "  passed $pass   failed $fail"
