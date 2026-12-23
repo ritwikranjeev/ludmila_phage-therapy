@@ -4,7 +4,7 @@
 # WHICH STRAINS AND WHY
 #
 # OCPT04SA01 and the clinical pre/post pair are deliberately absent: they are
-# Figure 6c and Figure 6b respectively, each drawn full size in the main figure.
+# Figure 6a and Figure 6b respectively, each drawn full size in the main figure.
 # The supplement carries the remaining four backgrounds — USA300, SA412,
 # OCPT02SA01 and PedCF — so nothing is duplicated between the two figures.
 #
@@ -49,8 +49,8 @@ TEST         <- env_or("KB_TEST", "welch")
 # q = 0.028 for the same comparison. Both are defensible; they must not be
 # mixed between Figure 6 and this supplement.
 STAR_P       <- env_or("KB_STARS", "p_adj_all")
-ABX_ORDER    <- env_csv("KB_ABX_ORDER",    c("VA", "LEV", "MEM", "SXT", "MH", "LZD"))
-# Strains DRAWN. OCPT04SA01 is excluded because it is Figure 6c; the clinical
+ABX_ORDER    <- env_csv("KB_ABX_ORDER",    c("VA", "LEV", "MEM", "SXT", "MH"))
+# Strains DRAWN. OCPT04SA01 is excluded because it is Figure 6a; the clinical
 # pair is excluded because it is Figure 6b. The statistics below are still
 # computed over the full five-strain sheet — see the header.
 STRAIN_ORDER <- env_csv("KB_STRAIN_ORDER", c("USA300", "SA412", "OCPT02SA01", "PedCF"))
@@ -68,7 +68,7 @@ if (!requireNamespace("cowplot", quietly = TRUE)) {
 # strain_order is NULL deliberately: every strain in the sheet is read, so the
 # test below runs over the full in vitro set. STRAIN_ORDER selects what is drawn.
 mutants <- read_kirby_long(
-  file.path(data_dir, "6a", env_or("KB_FILE_6A", "kirby_bauer_in_vitro_mutants.tsv")),
+  file.path(data_dir, "in_vitro", env_or("KB_FILE_IN_VITRO", "kirby_bauer_in_vitro_mutants.tsv")),
   group_col = "Clone", group_levels = c("Ancestor", "Resistant"),
   abx_order = ABX_ORDER, strain_order = NULL
 )
@@ -132,7 +132,7 @@ build_panel <- function(long, stats_df, strain, title, by_strain, show_y) {
   p <- kirby_barplot(sub_long, sum_df, ann,
                      fill_values = fill_values, facet_by_strain = FALSE,
                      fig_width = panel_width, fig_height = panel_height) +
-    ggtitle(title) +
+    ggtitle(if (FIG_PANEL_TITLE) title else NULL) +
     theme(plot.title = element_text(face = "bold", size = 12 * FIG_TEXT_SCALE, hjust = 0.5,
                                     margin = margin(b = 6, unit = "pt")))
   if (!show_y) p <- p + labs(y = NULL)

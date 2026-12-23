@@ -1,5 +1,5 @@
 # Figure 6b — Kirby-Bauer zone diameters, pre-treatment (OCPT04SA01) vs
-# post-treatment (OCPT04SA03) clinical isolate, six antibiotics.
+# post-treatment (OCPT04SA03) clinical isolate, five antibiotics.
 #
 # Same plot as 6a without the strain facet: here the two isolates are the
 # comparison, so Strain and group are the same contrast.
@@ -25,7 +25,7 @@ INFILE      <- env_or("KB_FILE", "kirby_bauer_pre_post.tsv")
 DISC_MM     <- as.numeric(env_or("KB_DISC_MM", "6"))
 STAR_P      <- env_or("KB_STARS", "p_adj_all")
 TEST        <- env_or("KB_TEST", "welch")
-ABX_ORDER   <- env_csv("KB_ABX_ORDER",   c("VA", "LEV", "MEM", "SXT", "MH", "LZD"))
+ABX_ORDER   <- env_csv("KB_ABX_ORDER",   c("VA", "LEV", "MEM", "SXT", "MH"))
 GROUP_ORDER <- env_csv("KB_GROUP_ORDER", c("Pre", "Post"))
 
 fig_width  <- 10

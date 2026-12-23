@@ -1,0 +1,2 @@
+cds	orf	protein_length_aa	cluster	nearest_rbp	identity_pct	coverage_pct	assayed_rbp	identity_to_assayed_pct	secondary_rbp_detected
+LUD_17	orf12	642	phiCSA13	phiS24-1_orf14	98.8	100.0	phiCSA13_orf2	96.0	no

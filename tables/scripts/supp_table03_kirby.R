@@ -40,16 +40,16 @@ dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 
 DISC_MM      <- as.numeric(env_or("KB_DISC_MM", "6"))
 TEST         <- env_or("KB_TEST", "welch")
-ABX_ORDER    <- env_csv("KB_ABX_ORDER",    c("VA", "LEV", "MEM", "SXT", "MH", "LZD"))
+ABX_ORDER    <- env_csv("KB_ABX_ORDER",    c("VA", "LEV", "MEM", "SXT", "MH"))
 STRAIN_ORDER <- env_csv("KB_STRAIN_ORDER", c("USA300", "SA412", "OCPT02SA01", "OCPT04SA01", "PedCF"))
 
 mutants <- check_disc_floor(read_kirby_long(
-  file.path(data_dir, "6a", env_or("KB_FILE_6A", "kirby_bauer_in_vitro_mutants.tsv")),
+  file.path(data_dir, "in_vitro", env_or("KB_FILE_IN_VITRO", "kirby_bauer_in_vitro_mutants.tsv")),
   group_col = "Clone", group_levels = c("Ancestor", "Resistant"),
   abx_order = ABX_ORDER, strain_order = STRAIN_ORDER), DISC_MM)
 
 clinical <- check_disc_floor(read_kirby_long(
-  file.path(data_dir, "6b", env_or("KB_FILE_6B", "kirby_bauer_pre_post.tsv")),
+  file.path(data_dir, "clinical", env_or("KB_FILE_CLINICAL", "kirby_bauer_pre_post.tsv")),
   group_col = "Clone", group_levels = c("Pre", "Post"),
   abx_order = ABX_ORDER, strain_order = NULL), DISC_MM)
 

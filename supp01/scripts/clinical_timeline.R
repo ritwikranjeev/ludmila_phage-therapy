@@ -51,7 +51,7 @@ FIG_DPI <- as.numeric(env_or("FIG_DPI", 600))
 #
 # cairo_pdf() can fail at runtime with a WARNING rather than an error: it writes
 # no file, tryCatch(error=) never fires, and the caller would otherwise report a
-# PDF that does not exist (see CLAUDE.md, Environment). So attempt the write and
+# PDF that does not exist. So attempt the write and
 # then confirm a fresh, non-empty file actually landed. Returns TRUE only then.
 #
 # There is deliberately no base pdf() fallback: that device rejects

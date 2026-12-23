@@ -32,9 +32,17 @@ env_csv <- function(v, default = NULL) {
 FIG_DPI <- as.numeric(env_or("FIG_DPI", 600))
 
 # FIG_SUBTITLE=0 suppresses the methods subtitle without removing it — the text
-# is still built by the caller, it just is not drawn. Use it when the caption
-# will carry that information instead.
-FIG_SUBTITLE <- as.integer(env_or("FIG_SUBTITLE", 1))
+# is still built by the caller, it just is not drawn. It is OFF by default: the
+# published panels are assembled in Canva with their own titles and the methods
+# line is carried by the figure caption, so drawing it here only has to be
+# cropped off again. FIG_SUBTITLE=1 brings it back when checking a panel.
+FIG_SUBTITLE <- as.integer(env_or("FIG_SUBTITLE", 0))
+
+# FIG_PANEL_TITLE=0 drops the per-panel strain heading in the multi-panel
+# supplementary grid. It is ON by default because that heading is the only
+# thing identifying which background each panel shows; turn it off only if the
+# panel letters and strain names are added during assembly instead.
+FIG_PANEL_TITLE <- as.integer(env_or("FIG_PANEL_TITLE", 1))
 
 # ---- theme ----------------------------------------------------------------
 
@@ -71,6 +79,21 @@ theme_ludmila <- function(fig_width, fig_height) {
 
 # ---- reading --------------------------------------------------------------
 
+# Antibiotics measured but excluded from the figures, statistics and tables.
+#
+# Linezolid is excluded. On the OCPT02SA01 plates it read ~9 mm against 26-30 mm
+# for the other five agents, which is a disk-potency failure rather than a
+# susceptibility result: as recorded it would imply resistance to one of the
+# agents the patient was actually receiving. The measurements stay in the data
+# files; only the analysis drops them, so the decision is visible and reversible.
+#
+# KB_EXCLUDE_ABX="" restores every antibiotic in the file.
+KIRBY_EXCLUDE_ABX <- {
+  x <- Sys.getenv("KB_EXCLUDE_ABX", unset = NA_character_)
+  if (is.na(x)) "LZD" else trimws(strsplit(x, ",", fixed = TRUE)[[1]])
+}
+KIRBY_EXCLUDE_ABX <- KIRBY_EXCLUDE_ABX[nzchar(KIRBY_EXCLUDE_ABX)]
+
 # Wide -> long. Every column whose name ends in _Diam is an antibiotic.
 # Nothing about which strains, groups or antibiotics exist is hard-coded: the
 # levels come from the file unless an explicit order is supplied.
@@ -104,6 +127,12 @@ read_kirby_long <- function(path,
       stringsAsFactors = FALSE
     )
   }))
+
+  if (length(KIRBY_EXCLUDE_ABX)) {
+    long <- long[!long$Antibiotic %in% KIRBY_EXCLUDE_ABX, , drop = FALSE]
+    abx_order <- if (is.null(abx_order)) NULL else setdiff(abx_order, KIRBY_EXCLUDE_ABX)
+    diam_cols <- diam_cols[!sub("_Diam$", "", diam_cols) %in% KIRBY_EXCLUDE_ABX]
+  }
 
   abx <- if (is.null(abx_order)) sub("_Diam$", "", diam_cols) else abx_order
   missing_abx <- setdiff(unique(long$Antibiotic), abx)
@@ -423,7 +452,7 @@ save_group_legend <- function(fill_values, outfile, title = NULL) {
 #
 # cairo_pdf() can fail at runtime with a WARNING rather than an error: it writes
 # no file, tryCatch(error=) never fires, and the caller would otherwise report a
-# PDF that does not exist (see CLAUDE.md, Environment). So attempt the write and
+# PDF that does not exist. So attempt the write and
 # then confirm a fresh, non-empty file actually landed. Returns TRUE only then.
 #
 # There is deliberately no base pdf() fallback: that device rejects

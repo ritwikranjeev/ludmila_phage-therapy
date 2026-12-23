@@ -1,10 +1,10 @@
-# Figure 6c — Kirby-Bauer zone diameters for OCPT04SA01, ancestor vs its
+# Figure 6a — Kirby-Bauer zone diameters for OCPT04SA01, ancestor vs its
 # phage-resistant mutants, drawn in the same single-panel format as 6b.
 #
 # WHY THIS PANEL EXISTS
 #
-# 6a shows all five in vitro backgrounds faceted together, which makes any one
-# of them small. OCPT04SA01 is the patient's own pre-therapy isolate, so its
+# The "overview" panel shows all five in vitro backgrounds faceted together,
+# which makes any one of them small. OCPT04SA01 is the patient's own pre-therapy isolate, so its
 # ancestor-vs-resistant comparison is the direct in vitro counterpart to the
 # clinical pre/post comparison in 6b. Drawing it at the same size and in the
 # same format lets the two be read side by side.
@@ -42,7 +42,7 @@ DISC_MM     <- as.numeric(env_or("KB_DISC_MM", "6"))
 STAR_P      <- env_or("KB_STARS", "p_adj_all")
 TEST        <- env_or("KB_TEST", "welch")
 STRAIN      <- env_or("KB_PANEL_STRAIN", "OCPT04SA01")
-ABX_ORDER   <- env_csv("KB_ABX_ORDER",   c("VA", "LEV", "MEM", "SXT", "MH", "LZD"))
+ABX_ORDER   <- env_csv("KB_ABX_ORDER",   c("VA", "LEV", "MEM", "SXT", "MH"))
 GROUP_ORDER <- env_csv("KB_GROUP_ORDER", c("Ancestor", "Resistant"))
 
 # Matches 6b so the two panels sit together at the same scale.

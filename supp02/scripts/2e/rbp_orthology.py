@@ -5,7 +5,8 @@ structurally characterised Rosenblumvirus virion proteins.
 Writes two tables into data/2e/ for scripts/2e/rbp_divergence.R:
 
   rbp_orthology.tsv   per-CDS amino-acid identity against each reference phage
-  rbp_windows.tsv     windowed identity along the two fibre proteins vs phiP68
+  rbp_windows.tsv     windowed identity along the two fibre proteins, against
+                      phiP68 and against S24-1
 
 WHY THIS EXISTS
 
@@ -22,6 +23,18 @@ on three lines of evidence, all reproduced by this script:
 
 Point 3 is what makes this more than a length coincidence, and it is what the
 figure panel shows.
+
+WHY THE PANEL CARRIES TWO REFERENCES
+
+phiP68 is the structurally characterised member of the genus, which is why the
+orthology call is anchored to it. It is not Ludmila's nearest neighbour. LUD_17
+is 68.1% identical to the phiP68 tail fibre and 98.6% identical to the S24-1
+orthologue, so "divergent from phiP68" and "divergent from its closest
+relatives" are different statements, and only the first is measured by a phiP68
+track. Both references are therefore written out and drawn: phiP68 locates the
+domain boundary, S24-1 shows how much of that boundary is specific to Ludmila.
+Almost none of it is. The C-terminal region is conserved against S24-1, which
+constrains what the panel may claim without weakening the RBP assignment.
 
 The CDS at 9579-11024 (LUD_15) is reported alongside it as the other markedly
 divergent protein of substantial size: 481 aa at 83.2% identity to a phiP68
@@ -72,6 +85,12 @@ REFERENCES = [
 ]
 PRIMARY = "phiP68"
 
+# References the windowed track is written for. phiP68 carries the structure
+# and the domain boundary; S24-1 is the nearest relative and is what decides
+# whether that boundary is Ludmila-specific. Any name in REFERENCES may be
+# added here; the figure draws one trace per entry.
+TRACKS = ("phiP68", "S24-1")
+
 # Published phiP68 virion protein lengths, used only as a sanity check on the
 # orthology calls. Hrebik et al. 2019 Sci Adv 5:eaaw7414; PDB 6IAC (tail, 647
 # aa) and 6IAW (head fibre, 67 aa). LUD_15's 481 aa orthologue matches neither,
@@ -87,7 +106,8 @@ FIBRES = {11857: ("LUD_17", "putative RBP (phiP68 gp17 homologue)"),
 # Values measured when this script was written; --check re-asserts them so a
 # dependency or input change that shifts the result is caught loudly.
 EXPECTED = {("LUD_17", "phiP68"): 68.1, ("LUD_15", "phiP68"): 83.2,
-            ("LUD_17", "S24-1"): 98.6, ("LUD_14", "phiP68"): 98.6}
+            ("LUD_17", "S24-1"): 98.6, ("LUD_14", "phiP68"): 98.6,
+            ("LUD_15", "S24-1"): 93.8}
 
 
 def read_ludmila(gbk: Path):
@@ -209,7 +229,7 @@ def main():
               file=sys.stderr)
 
     # ---- table 1: identity of every CDS against every reference ----------
-    rows, prim_hit = [], {}
+    rows, track_hit = [], {}
     for d in lud:
         for _, name in REFERENCES:
             hit = best_hit(d["aa"], orfs[name], local)
@@ -227,8 +247,8 @@ def main():
                          "ref_length_aa": len(hit),
                          "identity_pct": round(ident, 1),
                          "aligned_aa": sum(1 for x in s1 if x != "-")})
-            if name == PRIMARY:
-                prim_hit[d["cds"]] = (hit, s1, s2, ident)
+            if name in TRACKS:
+                track_hit[(d["cds"], name)] = (hit, s1, s2, ident)
 
     t1 = args.work / "rbp_orthology.tsv"
     with t1.open("w", newline="") as fh:
@@ -246,15 +266,16 @@ def main():
         if d["cds"] != tag:
             print(f"  NOTE: CDS at {d['start']} is {d['cds']}, expected {tag}; "
                   "CDS numbering has shifted", file=sys.stderr)
-        if d["cds"] not in prim_hit:
-            sys.exit(f"No {PRIMARY} orthologue for {d['cds']}")
-        hit, s1, s2, ident = prim_hit[d["cds"]]
-        for start, end, pct in windows(s1, s2, args.window):
-            wrows.append({"cds": d["cds"], "label": label,
-                          "protein_length_aa": d["length"],
-                          "ref_length_aa": len(hit), "reference": PRIMARY,
-                          "window_start": start, "window_end": end,
-                          "identity_pct": round(pct, 1)})
+        for name in TRACKS:
+            if (d["cds"], name) not in track_hit:
+                sys.exit(f"No {name} orthologue for {d['cds']}")
+            hit, s1, s2, ident = track_hit[(d["cds"], name)]
+            for start, end, pct in windows(s1, s2, args.window):
+                wrows.append({"cds": d["cds"], "label": label,
+                              "protein_length_aa": d["length"],
+                              "ref_length_aa": len(hit), "reference": name,
+                              "window_start": start, "window_end": end,
+                              "identity_pct": round(pct, 1)})
 
     t2 = args.work / "rbp_windows.tsv"
     with t2.open("w", newline="") as fh:
@@ -266,8 +287,8 @@ def main():
     # ---- orthology sanity check against published lengths ----------------
     print("\nphiP68 orthologue lengths for the two fibres:", file=sys.stderr)
     for d in lud:
-        if d["start"] in FIBRES and d["cds"] in prim_hit:
-            hit, _, _, ident = prim_hit[d["cds"]]
+        if d["start"] in FIBRES and (d["cds"], PRIMARY) in track_hit:
+            hit, _, _, ident = track_hit[(d["cds"], PRIMARY)]
             near = [k for k, v in P68_EXPECT.items() if abs(len(hit) - v) <= 10]
             print(f"  {d['cds']}  {d['length']:>4} aa vs {len(hit):>4} aa "
                   f"({ident:.1f}%)  {near[0] if near else 'NO PUBLISHED MATCH'}",

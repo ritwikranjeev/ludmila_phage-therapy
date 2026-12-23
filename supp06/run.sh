@@ -7,8 +7,8 @@
 # inputs and Figure 6's helpers, so the test and the correction stay identical
 # between the main figure and the supplement.
 #
-#   ../fig06/data/6a/kirby_bauer_in_vitro_mutants.tsv
-#   ../fig06/data/6b/kirby_bauer_pre_post.tsv
+#   ../fig06/data/in_vitro/kirby_bauer_in_vitro_mutants.tsv
+#   ../fig06/data/clinical/kirby_bauer_pre_post.tsv
 #   ../fig06/scripts/_shared.R
 #
 # Benjamini-Hochberg is applied across all 36 comparisons in the grid, not
@@ -21,7 +21,7 @@ cd "$(dirname "$0")"
 mkdir -p logs
 FIG06="$PWD/../fig06"
 
-for f in "$FIG06/data/6a" "$FIG06/data/6b" "$FIG06/scripts/_shared.R"; do
+for f in "$FIG06/data/in_vitro" "$FIG06/data/clinical" "$FIG06/scripts/_shared.R"; do
   if [ ! -e "$f" ]; then
     echo "  Missing Figure 6 input: $f" >&2
     exit 1

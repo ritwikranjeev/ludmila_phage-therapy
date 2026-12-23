@@ -23,7 +23,17 @@
 # set as 2d plus the OCPT-Ludmila Pharokka annotation. Regenerate them only if
 # those inputs change (needs Biopython):
 #
-#   python3 scripts/2e/rbp_orthology.py
+#   python3 scripts/2e/rbp_orthology.py --check
+#
+# The panel draws one trace per reference in that script's TRACKS: phiP68, the
+# structurally characterised phage, and S24-1, the nearest relative.
+#
+# The cluster assignment quoted in the text is separate and is NOT needed to
+# draw the panel. It reaches outside this repository and needs BLAST+ and a
+# checkout of the PhARIS reference files:
+#
+#   git clone https://github.com/JKrusche1/PhARIS
+#   python3 scripts/2e/rbp_cluster_assignment.py --pharis ../PhARIS --check
 set -uo pipefail
 cd "$(dirname "$0")"
 mkdir -p logs

@@ -1,5 +1,10 @@
-# Figure 6a — Kirby-Bauer zone diameters, phage-resistant mutants vs their
-# ancestors, five strains x six antibiotics.
+# Overview panel — Kirby-Bauer zone diameters, phage-resistant mutants vs
+# their ancestors, five strains x five antibiotics, faceted.
+#
+# NOT A MANUSCRIPT PANEL. The paper shows OCPT04SA01 on its own as Figure 6a
+# (scripts/6a/) and the other four backgrounds as Supplementary Figure 6
+# (../../supp06/). This faceted view is kept as a working cross-check that the
+# two published displays agree; do not paste its PNG into the manuscript.
 #
 # Run with ../../run.sh, which supplies FIG_DATA, FIG_OUT and FIG_SHARED.
 #
@@ -34,7 +39,7 @@ INFILE       <- env_or("KB_FILE", "kirby_bauer_in_vitro_mutants.tsv")
 DISC_MM      <- as.numeric(env_or("KB_DISC_MM", "6"))
 STAR_P       <- env_or("KB_STARS", "p_adj_all")
 TEST         <- env_or("KB_TEST", "welch")
-ABX_ORDER    <- env_csv("KB_ABX_ORDER",    c("VA", "LEV", "MEM", "SXT", "MH", "LZD"))
+ABX_ORDER    <- env_csv("KB_ABX_ORDER",    c("VA", "LEV", "MEM", "SXT", "MH"))
 STRAIN_ORDER <- env_csv("KB_STRAIN_ORDER", c("USA300", "SA412", "OCPT02SA01", "OCPT04SA01", "PedCF"))
 GROUP_ORDER  <- env_csv("KB_GROUP_ORDER",  c("Ancestor", "Resistant"))
 
